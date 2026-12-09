@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import { HeroGlow, Monogram, PaperGrain } from './effects/Effects.jsx'
 
 const CURVES = [
   'M0 30 C 200 6, 420 6, 640 22 S 1000 42, 1200 14',
@@ -1185,11 +1186,16 @@ function App() {
 
   return (
     <div className="page">
+      <PaperGrain />
+      <HeroGlow />
       <div className="progress" ref={progressRef} aria-hidden="true" />
       <div className="runhead">
-        <a href="#contents" aria-hidden="true">
-          {artKey === 'masthead' ? 'Vishal Diwan' : artKey}
-        </a>
+        <div className="runhead-left">
+          <Monogram />
+          <a href="#contents" aria-hidden="true">
+            {artKey === 'masthead' ? 'Vishal Diwan' : artKey}
+          </a>
+        </div>
         <nav className="runhead-nav" aria-label="Quick links">
           <a href="#scope">Scope</a>
           <a href="#contact">Contact</a>
