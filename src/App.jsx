@@ -1355,7 +1355,7 @@ function App() {
                 and the Legalads P&amp;L (£8M ARR)
               </span>
               <span className="role-line role-where">
-                Noida, India · open to relocation, hybrid or remote · 30 days’ notice
+                Noida, India · open to relocation, hybrid or remote; 30 days’ notice
               </span>
             </p>
             <p className="hero-links">
