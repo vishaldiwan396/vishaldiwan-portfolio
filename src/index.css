@@ -84,7 +84,6 @@ summary:active {
   opacity: 0.66;
 }
 
-section[id],
 article[id],
 .scope[id] {
   scroll-margin-top: 64px;
