@@ -985,7 +985,7 @@ const WORK = [
   {
     name: 'Whittard Analytics Dashboard',
     meta: 'EPIC portfolio company · 2024–',
-    text: ' consolidated retail, stock-planning and warehouse data into one Databricks source of truth with a LangChain NL-to-SQL layer, replacing per-team spreadsheets across procurement, warehouse, stores and shipment. It informs seven-figure (GBP) stock decisions. A TimesFM forecasting layer is approved for production; on the public M5 benchmark it showed 16–24% lower error than the best traditional baseline.',
+    text: ' Consolidated retail, stock-planning and warehouse data into one Databricks source of truth with a LangChain NL-to-SQL layer, replacing per-team spreadsheets across procurement, warehouse, stores and shipment. It informs seven-figure (GBP) stock decisions. A TimesFM forecasting layer is approved for production; on the public M5 benchmark it showed 16–24% lower error than the best traditional baseline.',
     stamps: [
       { tone: 'delivered', label: 'Delivered' },
       { tone: 'delivered', label: 'TimesFM approved for production' },
@@ -994,19 +994,19 @@ const WORK = [
   {
     name: 'Monolith to microservices',
     meta: 'Legalads (EPIC Investment Partners) · 2024–',
-    text: ' legacy PHP to event-driven Node.js, phased zero-downtime. 3× API concurrency, 50 to 150+ concurrent requests.',
+    text: ' Legacy PHP to event-driven Node.js, phased zero-downtime. 3× API concurrency, 50 to 150+ concurrent requests.',
     stamps: [{ tone: 'halted', label: 'In progress' }],
   },
   {
     name: 'AppSec and third-party audit',
     meta: 'EPIC Investment Partners · 2024–',
-    text: ' established the firm’s first AppSec process; initiated and drove a third-party VAPT and SOC 2 / GDPR review to completion.',
+    text: ' Established the firm’s first AppSec process; initiated and drove a third-party VAPT and SOC 2 / GDPR review to completion.',
     stamps: [{ tone: 'delivered', label: 'Delivered' }],
   },
   {
     name: 'AI Personalization Engine',
     meta: 'SnackMagic / Stadium · 2020–24',
-    text: ' collaborative-filtering recommender built from scratch in 12 weeks. AOV $45 to $55, a 22% lift, and $300K incremental monthly revenue (2024), validated over an 8-week A/B test, 15,000 users per cohort, at 95% confidence.',
+    text: ' Collaborative-filtering recommender built from scratch in 12 weeks. AOV $45 to $55, a 22% lift, and $300K incremental monthly revenue (2024), validated over an 8-week A/B test, 15,000 users per cohort, at 95% confidence.',
     stamps: [{ tone: 'delivered', label: 'Delivered' }],
   },
 ]
