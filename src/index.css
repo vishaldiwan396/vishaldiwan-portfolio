@@ -2,7 +2,8 @@
   /* Ground and ink */
   --ground: #f4f1e8;
   --ink: #23201b;
-  --soft: #6f685c;
+  --soft: #615b50;
+  --soft-line: #6f685c;
   --rule: rgba(35, 32, 27, 0.16);
   --rule-faint: rgba(35, 32, 27, 0.08);
 
@@ -81,6 +82,12 @@ a {
 a:active,
 summary:active {
   opacity: 0.66;
+}
+
+section[id],
+article[id],
+.scope[id] {
+  scroll-margin-top: 64px;
 }
 
 :focus-visible {

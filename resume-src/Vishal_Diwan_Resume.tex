@@ -1,0 +1,198 @@
+%-------------------------
+% Modified Jake's Resume Template (ATS-safe variant)
+% Single column, no graphics, standard fonts.
+% Originally inspired by Jake Gutierrez's template:
+% https://github.com/jakegut/resume
+%
+% USAGE NOTES (for the skill):
+% - Keep the preamble and custom commands verbatim. They are tuned for ATS.
+% - Do NOT add: marvosym (icons), multicol, minipage side-by-side, fontspec,
+%   xcolor for fancy backgrounds, or any graphics package.
+% - Do NOT change the page geometry to make more text fit. Trim content instead.
+% - Hyperlinks are hidden visually but preserved in the PDF (good for ATS + click).
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% DO NOT add \usepackage[T1]{fontenc} or \usepackage{textcomp} to this preamble.
+% They override the glyphtounicode mapping below and silently corrupt the PDF's
+% text layer: fi/ffi/fl ligatures drop their first character (fintech -> ntech,
+% Artificial -> Articial), and < > render as inverted punctuation (¿ ¡) even
+% though they display correctly on screen. This is invisible to the eye and only
+% shows up when an ATS or copy-paste extracts the raw text -- which is every
+% resume's actual use case. £ and other UTF-8 characters already work without
+% these packages; do not add them "to be safe."
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins — tight but ATS-readable. Do not shrink further.
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated PDF is machine-readable / ATS parseable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+%-------------------------
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{3pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%
+%-------------------------------------------
+
+\begin{document}
+
+%----------HEADING----------
+% NOTE: Name + contact line. Keep this format for ATS-safety.
+% No icons, no photos, no graphics.
+% Portfolio link is ALWAYS included, last in the contact line, as the hyperlinked
+% word "Portfolio" (target: https://vishaldiwan396.github.io/vishaldiwan-portfolio/).
+% Short display text keeps the contact line on ONE line. Trade-off: an ATS that
+% extracts visible text only sees "Portfolio", not the URL — that is why the full
+% URL also appears in master_resume.md and in the cover letter sender block.
+% Do not swap in vishaldiwan.runs-on.dev until that custom domain is actually wired.
+\begin{center}
+    {\Huge \scshape Vishal Diwan} \\ \vspace{2pt}
+    {\large Senior Technical Product Manager $|$ AI/Agentic Systems, FinTech, RegTech} \\ \vspace{1pt}
+    \small Noida, India $|$
+    +91 9899773581 $|$
+    \href{mailto:vishaldiwan396@gmail.com}{vishaldiwan396@gmail.com} $|$
+    \href{https://linkedin.com/in/vishaldiwan396}{linkedin.com/in/vishaldiwan396} $|$
+    \href{https://vishaldiwan396.github.io/vishaldiwan-portfolio/}{Portfolio} \\ \vspace{1pt}
+    \small Open to relocation, hybrid or remote $|$ 30-day notice period
+\end{center}
+
+%-----------SUMMARY-----------
+% Two distinct paragraphs. Identity sentence stands alone visually for impact.
+% Substitute each placeholder separately. See tailoring_guide.md section 7 for variants.
+\section{Summary}
+\small{Senior Technical Product Manager and hands-on AI builder, specialized in LLM-powered products at fintech and B2B SaaS scale.}
+\vspace{4pt}
+
+\small{Founding team member (\#8) at SnackMagic, contributing to the company's \textbf{\$0 to \$20M ARR} scale in 8 months (2020--21) and \$15M Series A at \$100M+ valuation. Currently Founding Product Manager at EPIC Investment Partners (UK fintech, \pounds3bn+ AUM administered), the firm's first PM, leading AI platform modernization and P\&L strategy under a \pounds8M to \pounds10M ARR mandate, reporting directly to the Managing Director.}
+\vspace{2pt}
+
+%-----------EXPERIENCE-----------
+% 4-6 bullets per role, mapped to JD keywords. Lead with whichever role best matches the JD.
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {EPIC Investment Partners}{Jul 2024 -- Present}
+      {Senior Technical Product Manager (AI Platform)}{Noida, India (Remote; GCC office access)}
+      \resumeItemListStart
+        \resumeItem{Engineered a human-in-the-loop multi-agent Claude workflow for investment profiles, pulling PitchBook, FactSet, LSEG and Capital IQ via MCP, APIs and Excel plus a custom MCP server over a legacy CRM; every figure resolves to a source record and cross-source conflicts go to analysts. Cut profile creation \textbf{12h to 1.5h} and token usage $\sim$40\% via prompt routing.}
+        \resumeItem{Built an eval harness benchmarking 6 LLMs via OpenRouter on a 50-document golden extraction dataset (100+ fields each, \textbf{5,000+} field-level comparisons) scored against ops-team extractions to pick the production model, lifting KYC capacity \textbf{10$\times$} (30 to 300+ forms/day) with no added headcount.}
+        \resumeItem{Built an agentic NAV reconciliation engine over 4 feeds (Bloomberg and Paxus APIs, internal ledger, bank statements): rules clear standard breaks, then an LLM investigation agent with Pinecone vector search flags likely causes for human review. \textbf{90\%} of mismatches cleared without manual work; cycle time 4h to 30 min.}
+        \resumeItem{Killed an AI payroll-enquiry project when evals capped at \textbf{53\%} against a 70\% threshold (no source API, unstructured email data); shipped a rule-based human-in-the-loop tracker instead.}
+        \resumeItem{Own end-to-end strategy for Legalads (solicitor SaaS, 1,000+ firm customers) under a \pounds8M to \pounds10M ARR mandate in progress; new services priced from competitor analysis and 40+ solicitor interviews now run at up to \textbf{50 orders/day}, fulfilled by a team of three with no added headcount.}
+        \resumeItem{Built EPIC's library of \textbf{14} proprietary Claude skills (NDA redlining, email-to-CRM logging, due-diligence call notes, investment profiles, expense packs, on-brand decks) and wrote the firm's 8-module staff AI training guide, kept current as tooling changes.}
+        \resumeItem{Built EPIC's product function as its first PM: hired 6--7 people, including all product and QA hires and about half of engineering; lead a 12-person cross-functional squad and firm-wide AI governance. AI automation freed \textbf{5 engineering FTEs} for redeployment (est. \pounds50--60K/yr savings).}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {SnackMagic / Stadium}{Feb 2020 -- Jun 2024}
+      {Product Manager, Growth \& New Revenue (previously Associate PM \& QA Lead)}{Delhi, India (Remote; GCC office access)}
+      \resumeItemListStart
+        \resumeItem{Launched 0-to-1 white-labeled self-service enterprise E-Shops: 25+ discovery interviews, specs, GTM and pricing with 4 engineers; \textbf{\$600K} incremental monthly revenue within 6 months (2024), 30\% adoption among top-tier accounts.}
+        \resumeItem{Built a collaborative-filtering recommendation engine in 12 weeks for personalized upselling; A/B tested over 8 weeks (15K users/cohort, 95\% confidence), lifting AOV \textbf{22\%} (\$45 to \$55) and adding \$300K monthly revenue (2024).}
+        \resumeItem{Led checkout architecture redesign (session state MySQL to Redis, 7 API calls consolidated to 2, New Relic query profiling): p95 latency 3.5s to 1.1s and cart-to-order conversion \textbf{48\% to 65\%}.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+% Surgical, not exhaustive. Match JD keywords. Group sensibly.
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Product \& Strategy}{: P\&L Ownership, 0-to-1 Product Launches, GTM Strategy, Roadmapping, Customer Discovery, Experimentation \& A/B Testing, AI Governance, Stakeholder Management, Team Building} \\
+     \textbf{AI/ML}{: Generative AI, Agentic AI, LLMs (Claude, GPT-4, Gemini), Multi-Agent Systems, Model Context Protocol (MCP), RAG, Vector Search, LLM Evaluation, Human-in-the-Loop, Prompt Engineering, OCR / Document AI, NL-to-SQL} \\
+     \textbf{Domain}{: FinTech, RegTech, KYC/AML, UCITS/PRIIPs Compliance, NAV Reconciliation, Fund Administration, Payments (SWIFT), Legal SaaS, B2B SaaS, Market Data (Bloomberg, FactSet, LSEG, Capital IQ, PitchBook)} \\
+     \textbf{Technical Stack}{: Python, SQL, REST APIs, Node.js Microservices, Pinecone, Redis, Databricks, GCP, AWS, CI/CD, Jira, Mixpanel, Figma} \\
+    }}
+ \end{itemize}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {IIM Kozhikode}{Dec 2025 -- Dec 2027}
+      {Executive MBA (EPGP), Product Management, AI \& Strategy}{}
+    \resumeSubheading
+      {Jaypee Institute of Information Technology (JIIT)}{2016 -- 2020}
+      {Bachelor of Technology, Electronics \& Communication}{Noida, India}
+  \resumeSubHeadingListEnd
+\vspace{6pt}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{\textbf{Certifications}: Certified Scrum Product Owner (CSPO, Scrum Alliance) $|$ Google Project Management: Professional Certificate}}
+ \end{itemize}
+
+\end{document}

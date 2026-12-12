@@ -58,7 +58,7 @@ function TimeBar({ label, beforeLabel, afterLabel, ratio, beforeRatio = 1 }) {
 
 function NavDiagram() {
   return (
-    <figure className="diagram reveal-el">
+    <figure className="diagram reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 250"
         role="img"
@@ -141,7 +141,7 @@ function NavDiagram() {
 
 function McpDiagram() {
   return (
-    <figure className="diagram reveal-el">
+    <figure className="diagram reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 596"
         role="img"
@@ -497,7 +497,7 @@ const GROUPS = [
 
 function AutonomyScale() {
   return (
-    <figure className="diagram fig-scale reveal-el">
+    <figure className="diagram fig-scale reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 128"
         role="img"
@@ -551,7 +551,7 @@ function AutonomyScale() {
 
 function TwoBuyers() {
   return (
-    <figure className="diagram fig-fork reveal-el">
+    <figure className="diagram fig-fork reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 172"
         role="img"
@@ -587,7 +587,7 @@ function TwoBuyers() {
 function FormSplit() {
   const seg = [0, 1, 2, 3, 4]
   return (
-    <figure className="diagram fig-form reveal-el">
+    <figure className="diagram fig-form reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 148"
         role="img"
@@ -613,7 +613,7 @@ function FormSplit() {
       </svg>
       <figcaption>
         A returning client fills in only the new fields. The bars show the
-        form; the 12% share of orders is in the text.
+        form.
       </figcaption>
     </figure>
   )
@@ -638,7 +638,7 @@ function FourPrimitives() {
     memory: <g><path d="M12,-6 A12,12 0 1 0 12,6" fill="none" /><path d="M6,1 L12,7 L18,1" fill="none" /></g>,
   }
   return (
-    <figure className="diagram fig-marks reveal-el">
+    <figure className="diagram fig-marks reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 116"
         role="img"
@@ -668,7 +668,7 @@ const DRIVERS = [
 
 function ThreeDrivers() {
   return (
-    <figure className="diagram fig-drivers reveal-el">
+    <figure className="diagram fig-drivers reveal-el" tabIndex={0}>
       <svg
         viewBox="0 0 620 132"
         role="img"
@@ -850,20 +850,20 @@ const CASES = [
     fig: 'exploded',
     figLabel: 'Line figure: an app window pulled apart into layers, for a form split into smaller pieces.',
     opener: 'A change to how returning Legalads clients add a service, found by asking them what was in the way.',
-    key: { value: '12%', note: 'of orders now come from newly added services' },
+    key: { value: 'Up to 50/day', note: 'peak orders on the new services, fulfilled by a team of three' },
     summary: [
       ['Problem', 'Returning clients had to fill in a whole new form to add a service they had mostly described before, and it kept them from ordering more.'],
-      ['Decision', 'Break the forms into smaller pieces and ask a returning client only for what is new.'],
-      ['Result', 'A returning client adds a service without starting again. Newly added services now account for 12% of all orders processed.'],
+      ['Decision', 'More than 40 solicitor interviews and a competitor review shaped the new services and their pricing. The portal moved from form-filling to case management: a returning client gives only what is new, with vendor APIs, mailing and reply automation behind it.'],
+      ['Result', 'The new services run at up to 50 orders a day at peak. A team of three fulfils every order, the new volume included, with no added headcount.'],
     ],
-    contents: 'new services 12% of orders',
+    contents: 'up to 50 orders/day',
     title: 'Client Portal',
     stamp: { tone: 'delivered', label: 'Delivered' },
     meta: 'Legalads (EPIC Investment Partners) · 2024–',
     body: [
       {
         lead: 'Where it came from.', g: 1,
-        text: ' Twelve to fifteen client interviews, and close to a hundred more clients reached by email. None of it was measuring adoption. It was collating what was in the way.',
+        text: ' More than 40 solicitor interviews, and close to a hundred more clients reached by email. None of it was measuring adoption. It was collating what was in the way.',
       },
       {
         lead: 'What they told us.', g: 1,
@@ -875,7 +875,7 @@ const CASES = [
       },
       {
         lead: 'Result.', g: 3,
-        text: ' A returning client can add a service without starting again. Newly added services now account for 12% of all orders processed.',
+        text: ' A returning client can add a service without starting again. The portal became a case management system, with vendor APIs, mailing and reply automation behind it, and the new services, priced from the interviews and a competitor review, run at up to 50 orders a day at peak. A team of three fulfils every order, the new volume included, with no added headcount.',
       },
       {
         lead: 'The second thing those calls produced.', g: 3, cue: 'Also from those calls:',
@@ -1071,7 +1071,7 @@ const TIMELINE = [
     org: 'IIM Kozhikode',
     where: 'Product Management, AI & Strategy · in progress',
     role: 'Executive MBA (EPGP)',
-    note: 'Also Certified Scrum Product Owner (CSPO), Scrum Alliance.',
+    note: 'Also Certified Scrum Product Owner (CSPO), Scrum Alliance. Before that, B.Tech in Electronics & Communication, JIIT Noida (2016 – 2020).',
   },
 ]
 
@@ -1355,7 +1355,7 @@ function App() {
                 and the Legalads P&amp;L (£8M ARR)
               </span>
               <span className="role-line role-where">
-                Delhi NCR, India · open to Bengaluru, Hyderabad and remote
+                Noida, India · open to relocation, hybrid or remote · 30 days’ notice
               </span>
             </p>
             <p className="hero-links">
@@ -1383,6 +1383,7 @@ function App() {
           </ul>
         </div>
       </header>
+      <main>
 
       <div className="wrap">
         <Curve index={0} />
@@ -1714,6 +1715,7 @@ function App() {
           </div>
         </div>
       </section>
+      </main>
     </div>
   )
 }
