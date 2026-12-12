@@ -16,8 +16,29 @@
   --body: "Work Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
+  /* Ink at fixed strengths, so no raw colour sits outside this file */
+  --ink-32: rgba(35, 32, 27, 0.32);
+  --ink-04: rgba(35, 32, 27, 0.04);
+  --paper-mid: #a39b8b;
+  --paper-lo: #d9d1bf;
+
+  /* Type scale. Nine steps replace the twenty-odd sizes the page had; the
+     larger steps grow with the screen so a wide display is not a narrow
+     column in a field of paper. */
+  --fs-xs: 12px;
+  --fs-sm: 13.5px;
+  --fs-ui: 15px;
+  --fs-base: clamp(17px, 0.42vw + 11px, 20px);
+  --fs-lead: clamp(19px, 0.6vw + 11px, 24px);
+  --fs-display: clamp(25px, 1.1vw + 12px, 36px);
+  --fs-h3: clamp(28px, 1.3vw + 13px, 42px);
+  --fs-h2: clamp(30px, 1.5vw + 12px, 46px);
+  --fs-hero: clamp(46px, 5.6vw + 6px, 150px);
+
   --measure: 62ch;
   --col: 720px;
+  --wide: min(92vw, 1680px);
+  --gap: clamp(40px, 4vw, 96px);
 
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
@@ -36,7 +57,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 300 17.5px/1.78 var(--body);
+  font: 300 var(--fs-base)/1.78 var(--body);
   letter-spacing: 0.004em;
 }
 
@@ -57,9 +78,20 @@ a {
   color: inherit;
 }
 
+a:active,
+summary:active {
+  opacity: 0.66;
+}
+
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --wide: min(80vw, 2048px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

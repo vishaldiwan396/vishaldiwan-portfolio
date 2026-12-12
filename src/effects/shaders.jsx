@@ -32,13 +32,12 @@ export function PaperLayer() {
   )
 }
 
-// Slow drift through deeper paper tones behind the masthead. Still
-// (speed 0) for reduced motion and on phones.
-export function HeroGradient({ still }) {
+// Deeper paper tones behind the masthead, held as one still frame.
+export function HeroGradient() {
   return (
     <GrainGradient
       style={fill}
-      speed={still ? 0 : 0.22}
+      speed={0}
       frame={4200}
       colorBack="#ffffff"
       colors={['#ffffff', '#f7f2e7', '#efe7d6', '#fcfaf5']}

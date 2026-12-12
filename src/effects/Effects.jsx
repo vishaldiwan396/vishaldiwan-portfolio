@@ -8,12 +8,15 @@ import './effects.css'
    - Nothing loads until the page has loaded and the browser is idle.
    - No WebGL2, or any error from a shader: the page stays exactly as it
      was without them.
-   - Reduced motion, or a phone / no-hover device: still frames only. */
+   - Reduced motion, or a phone / no-hover device: still frames only.
+   The masthead gradient is always a still frame: its drift was too slow to
+   see and cost a running GPU loop. */
 
 const load = () => import('./shaders.jsx')
 const PaperLayer = lazy(() => load().then((m) => ({ default: m.PaperLayer })))
 const HeroGradient = lazy(() => load().then((m) => ({ default: m.HeroGradient })))
 const MetalMark = lazy(() => load().then((m) => ({ default: m.MetalMark })))
+const LineFigure = lazy(() => import('./figures.jsx'))
 
 let webgl2
 function hasWebGL2() {
@@ -109,7 +112,7 @@ export function HeroGlow() {
   return (
     <div className="fx-hero" aria-hidden="true">
       <Shader>
-        <HeroGradient still={fx.still} />
+        <HeroGradient />
       </Shader>
     </div>
   )
@@ -135,5 +138,19 @@ export function Monogram() {
         </span>
       )}
     </span>
+  )
+}
+
+/* A line figure beside each case study. The box keeps its 5:4 shape while
+   the figure loads, so nothing on the page moves when it arrives. */
+export function CaseFigure({ name, label }) {
+  return (
+    <div className="case-fig">
+      <Quiet>
+        <Suspense fallback={null}>
+          <LineFigure name={name} label={label} />
+        </Suspense>
+      </Quiet>
+    </div>
   )
 }

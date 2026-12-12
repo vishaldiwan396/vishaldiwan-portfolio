@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import { HeroGlow, Monogram, PaperGrain } from './effects/Effects.jsx'
+import { CaseFigure, HeroGlow, Monogram, PaperGrain } from './effects/Effects.jsx'
 
 const CURVES = [
   'M0 30 C 200 6, 420 6, 640 22 S 1000 42, 1200 14',
@@ -145,7 +145,7 @@ function McpDiagram() {
       <svg
         viewBox="0 0 620 596"
         role="img"
-        aria-label="Two research agents read the Dynamo CRM through a custom MCP server. A collator merges their output into one source of truth, a checker verifies every citation and reviews their flags, and a human approves the content and facts before a presentation agent builds the deck. After QA, a director agent absorbs the feedback and evolves each run."
+        aria-label="Two research agents read a legacy CRM through a custom MCP server. A collator merges their output into one source of truth, a checker verifies every citation and reviews their flags, and a human approves the content and facts before a presentation agent builds the deck. After QA, a director agent absorbs the feedback and evolves each run."
       >
         <defs>
           <marker
@@ -163,7 +163,7 @@ function McpDiagram() {
 
         <g className="dg-node" data-step="1">
           <rect x="185" y="8" width="250" height="48" />
-          <text x="310" y="30">Dynamo CRM via MCP server</text>
+          <text x="310" y="30">Legacy CRM via MCP server</text>
           <text x="310" y="47" className="dg-sub">system of record</text>
         </g>
 
@@ -458,76 +458,28 @@ const PRINCIPLES = [
   },
   {
     line: 'Who else gets to make these calls.',
-    note: 'Twelve AI skills run in production and none of them depends on me to keep running. An eight-module curriculum takes teams from prompting through connectors, research and building their own skills, against a live dossier of what is running. The people closest to a workflow should decide how much of it a model holds.',
+    note: 'Fourteen Claude skills run in production and none of them depends on me to keep running. An eight-module training guide takes teams from prompting through connectors, research and building their own skills, against a live dossier of what is running. The people closest to a workflow should decide how much of it a model holds.',
   },
 ]
 
-/* The artwork layer.
-
-   Five of the six pieces are drawn in very pale ink and disappear on this
-   ground, so those are used as masks and tinted: the artwork keeps its
-   shape and takes a colour that means something where it sits. The rosette
-   is the one piece drawn in full colour, so it is left alone.
-
-   Placement is narrative rather than even. Each piece has one home — the
-   section its shape argues for — and only the braid, which is connective
-   tissue, repeats. The rosette opens the page and closes it.
-
-   Three motions: spin turns forever, breathe drifts and returns, drift is
-   scroll-linked and stops when the reader stops. All three stop under
-   prefers-reduced-motion. */
+/* The artwork layer is one piece now: the rosette, behind the masthead.
+   The other five pieces used to run down the margins, seventeen of them
+   moving at once, and the reader could not tell which motion mattered.
+   The case studies carry line figures instead, each in a fixed slot.
+   The rosette stops under prefers-reduced-motion. */
 const ROSETTE = './art/ink/01-rosette-masthead.svg'
-const INTERFERENCE = './art/ink/02-interference-basis.svg'
-const SEAL = './art/ink/03-broken-seal-killed.svg'
-const BRAID = './art/ink/04-braid-divider.svg'
-const TRIBUTARIES = './art/ink/05-tributaries-choosing.svg'
-const CONTOURS = './art/ink/06-contours-essay.svg'
 
-const TINT = {
-  [SEAL]: 'var(--halted)',
-  [BRAID]: 'var(--delivered)',
-  [INTERFERENCE]: 'var(--slate)',
-  [TRIBUTARIES]: 'var(--soft)',
-  [CONTOURS]: 'var(--ink)',
-}
-
-function Motif({
-  src,
-  x,
-  top,
-  size,
-  mode = 'spin',
-  dur = 220,
-  tilt = 0,
-  rate = 0.04,
-  opacity = 0.18,
-}) {
-  const tint = TINT[src]
+function Motif({ src, x, top, size, mode = 'spin', dur = 220, tilt = 0, opacity = 0.18 }) {
   const style = {
     top,
     '--x': `${x}px`,
     '--size': `${size}px`,
     '--dur': `${dur}s`,
     '--tilt': `${tilt}deg`,
-    '--rate': rate,
     '--o': opacity,
+    backgroundImage: `url('${src}')`,
   }
-  if (tint) {
-    style['--tint'] = tint
-    style.WebkitMaskImage = `url('${src}')`
-    style.maskImage = `url('${src}')`
-  } else {
-    style.backgroundImage = `url('${src}')`
-  }
-  return (
-    <div
-      className="motif"
-      aria-hidden="true"
-      data-mode={mode}
-      data-tint={tint ? 'yes' : 'no'}
-      style={style}
-    />
-  )
+  return <div className="motif" aria-hidden="true" data-mode={mode} style={style} />
 }
 
 /* Six labelled blocks per case study became three. Nothing was rewritten:
@@ -660,9 +612,8 @@ function FormSplit() {
 
       </svg>
       <figcaption>
-        The work was in the flow rather than the interface. Newly added services
-        now account for 12% of all orders processed — a figure the bars above do
-        not depict, since they are a form, not a share.
+        A returning client fills in only the new fields. The bars show the
+        form; the 12% share of orders is in the text.
       </figcaption>
     </figure>
   )
@@ -755,7 +706,239 @@ function Stamp({ tone, children }) {
 
 const CASES = [
   {
+    id: 'profiles',
+    fig: 'hub',
+    figLabel: 'Line figure: a hub with tiles around it, for agents working around one record.',
+    opener: 'A multi-agent workflow that assembles investment profiles for pitches, with a person checking the facts before anything is built.',
+    key: { value: '12h → 90 min', note: 'to assemble a short profile' },
+    summary: [
+      ['Problem', 'Short profiles for multi-million dollar pitches took twelve hours to assemble from a legacy CRM, and a wrong figure in one has a price.'],
+      ['Call', 'Read from the record through a custom MCP server. Every figure resolves to a source record; unsourced claims are held for human review. Two research agents, a collator and a checker, then a person, then the deck.'],
+      ['Result', 'Twelve hours to ninety minutes, with token use down about 40%.'],
+    ],
+    contents: '12 hours → 90 minutes',
+    title: 'Multi-Agent Investment Profiles',
+    stamp: { tone: 'delivered', label: 'Delivered' },
+    meta: 'EPIC Investment Partners · 2024–',
+    diagram: 'mcp',
+    time: {
+      label: 'Time to assemble a short profile',
+      beforeLabel: '12 hours',
+      afterLabel: '90 minutes',
+      ratio: 0.125,
+    },
+    body: [
+      {
+        lead: 'The problem.', g: 1,
+        text: ' Short investment profiles for multi-million dollar pitches took twelve hours to assemble, with the underlying data sitting in a legacy CRM. The first version read that data from a PDF exported from the CRM, so its figures could not be traced back to a source record and the output could not be trusted unread.',
+      },
+      {
+        lead: 'The constraint that shaped everything.', g: 1,
+        text: ' This is a document where a wrong figure is not a formatting error.',
+      },
+      {
+        lead: 'The decision.', g: 2,
+        text: ' I replaced the PDF ingestion with a custom Model Context Protocol server on internal infrastructure, integrating the CRM over REST against an OpenAPI spec, so the workflow reads from the record rather than from the model’s memory. Two rules carry the rest: every number is pulled and verified twice, independently, and any number without a citation behind it is flagged rather than written. Prompt routing and context-window optimisation cut token usage by around 40%.',
+      },
+      {
+        lead: 'The shape of it.', g: 2,
+        text: ' Two research agents, one for financial detail and one for people, the second wired to Apify. A collator merges their output into a single source of truth. A checker verifies every citation and reviews the flags the research agents raised. A person then reviews content and facts, and only after that does a presentation agent build the deck. After QA, a director agent takes the directors’ feedback on the finished output; after roughly thirty runs it carries most of it.',
+      },
+      { lead: 'Result.', g: 3, text: ' Twelve hours to ninety minutes.' },
+      {
+        lead: 'What I take from it.', g: 3,
+        text: ' The gate is a design decision, not a safety layer. At the start no figure reached a director that a person had not verified. The final agent took directors’ feedback across runs until the changes they asked for dropped sharply, and the manager review that sat before them came out. Autonomy moved where it was earned and held where it was not.',
+      },
+    ],
+  },
+  {
+    id: 'kyc',
+    fig: 'loupe',
+    figLabel: 'Line figure: a stand loupe over a ruled sheet, for reading forms field by field.',
+    opener: 'Choosing which model reads KYC forms in production, scored against the operations team’s own work.',
+    key: { value: '10×', note: 'KYC capacity, with no added headcount' },
+    summary: [
+      ['Problem', 'Forms were keyed in by hand at about fifteen minutes each. A team of five cleared around thirty a day, with a backlog behind them.'],
+      ['Call', 'A golden set came first: 50 documents and 5,000+ field-level comparisons across six models. Google Document AI with Gemini Flash won on cost, effectiveness and accuracy together.'],
+      ['Result', 'Capacity went from 30 to 300+ forms a day across 12 document types, and manual entry fell to under three minutes a form.'],
+    ],
+    contents: '30/day → 300+ capacity',
+    title: 'KYC Extraction: Choosing the Model',
+    stamp: { tone: 'delivered', label: 'Delivered' },
+    meta: 'EPIC Investment Partners · 2024–',
+    time: {
+      label: 'KYC forms processed per day',
+      beforeLabel: '30/day',
+      afterLabel: '300+/day capacity',
+      beforeRatio: 0.1,
+      ratio: 1,
+    },
+    body: [
+      {
+        lead: 'The problem.', g: 1,
+        text: ' KYC forms were keyed in by hand, around fifteen minutes each. Any model could plausibly do the extraction. The question was which one to put into production, and how to know rather than guess.',
+      },
+      {
+        lead: 'How I decided to find out.', g: 1,
+        text: ' A golden dataset, built before any model was chosen: 50 documents, 100+ fields each, scored field by field against the operations team\u2019s own manual extraction. That is 5,000+ field-level comparisons, and it made the question answerable instead of arguable.',
+      },
+      {
+        lead: 'The field.', g: 1,
+        text: ' Six frontier models, benchmarked through OpenRouter: ChatGPT, Claude Sonnet, Grok, Gemini, Kimi and GLM.',
+      },
+      {
+        lead: 'The decision.', g: 2,
+        text: ' Google Document AI with Gemini Flash. Chosen on cost, effectiveness and accuracy together rather than accuracy alone: at this volume the difference between models is paid every single day, and a marginally better score is not worth an unbounded bill.',
+      },
+      {
+        lead: 'Result.', g: 3,
+        text: ' In production across 12 document types. The five-person team was clearing about thirty forms a day; capacity is now over three hundred a day with no added headcount, and actual run-rate sits at seven to eight hundred a week against real demand. Manual entry per form fell from fifteen minutes to under three. Clean-pass runs above 90% on UK English-language documents and around 70% on German, French and Swiss ones; the rest are handled by hand.',
+      },
+      {
+        lead: 'What I take from it.', g: 3,
+        text: ' Build the golden set before picking the model. Once the scoring is fixed and public, model choice stops being a matter of taste and becomes a matter of arithmetic, and the arithmetic usually includes a cost column that the benchmark leaderboards leave out.',
+      },
+    ],
+  },
+  {
+    id: 'nav',
+    fig: 'sieve',
+    figLabel: 'Line figure: stacked sieves over a pan, for rules filtering mismatches before an agent sees them.',
+    opener: 'Reconciling fund NAV across four data feeds, with rules first and an agent only where the rules fail.',
+    key: { value: '90%', note: 'of mismatches cleared unattended' },
+    summary: [
+      ['Problem', 'Reconciliation ran across four source feeds and took four hours a cycle, and a mistake carries penalty exposure.'],
+      ['Call', 'Rule lookups clear the standard mismatches. An investigation agent runs only when a rule fails, and flags a likely cause for a person to review. It never resolves anything on its own.'],
+      ['Result', '90% of mismatches clear unattended and the cycle went from four hours to thirty minutes. 70% of the escalations are approved as they stand.'],
+    ],
+    contents: '90% unattended',
+    title: 'Agentic NAV Reconciliation',
+    stamp: { tone: 'delivered', label: 'Delivered' },
+    meta: 'EPIC Investment Partners · 2024–',
+    diagram: 'nav',
+    time: {
+      label: 'Reconciliation cycle',
+      beforeLabel: '4 hours',
+      afterLabel: '30 minutes',
+      ratio: 0.125,
+    },
+    body: [
+      {
+        lead: 'The problem.', g: 1,
+        text: ' NAV reconciliation ran across four source data feeds and took four hours a cycle. A mistake here carries penalty exposure.',
+      },
+      {
+        lead: 'The option I rejected.', g: 2, cue: 'The option I rejected:',
+        text: ' Put an LLM across every mismatch. Most NAV mismatches are deterministic. Sending them through a probabilistic system costs more, runs slower, and produces a worse audit trail for the cases that were never ambiguous.',
+      },
+      {
+        lead: 'The decision.', g: 2, cue: 'The decision:',
+        text: ' Hybrid, with the cheap path first. Structured rule lookups resolve standard mismatches. Only on rule failure does an investigation agent activate: semantic reasoning over Pinecone vector embeddings, determining the likely cause of the mismatch. It flags findings for human review. It does not auto-resolve.',
+      },
+      {
+        lead: 'Result.', g: 3,
+        text: ' Ninety percent of mismatches clear unattended. The remaining ten reach a person with a likely cause already attached, and 70% of those are approved as they stand. Cycle time went from four hours to thirty minutes. Output quality spot-checked via LLM-as-judge review. These are operational figures from running the system, not a formal audited evaluation.',
+      },
+      {
+        lead: 'What I take from it.', g: 3,
+        text: ' Autonomy is cheapest where the answer was never ambiguous. Rules take those cases, the model takes the ones needing judgment, and a person sees only what neither settled.',
+      },
+    ],
+  },
+  {
+    id: 'portal',
+    fig: 'exploded',
+    figLabel: 'Line figure: an app window pulled apart into layers, for a form split into smaller pieces.',
+    opener: 'A change to how returning Legalads clients add a service, found by asking them what was in the way.',
+    key: { value: '12%', note: 'of orders now come from newly added services' },
+    summary: [
+      ['Problem', 'Returning clients had to fill in a whole new form to add a service they had mostly described before, and it kept them from ordering more.'],
+      ['Call', 'Break the forms into smaller pieces and ask a returning client only for what is new.'],
+      ['Result', 'A returning client adds a service without starting again. Newly added services now account for 12% of all orders processed.'],
+    ],
+    contents: 'new services 12% of orders',
+    title: 'Client Portal',
+    stamp: { tone: 'delivered', label: 'Delivered' },
+    meta: 'Legalads (EPIC Investment Partners) · 2024–',
+    body: [
+      {
+        lead: 'Where it came from.', g: 1,
+        text: ' Twelve to fifteen client interviews, and close to a hundred more clients reached by email. None of it was measuring adoption. It was collating what was in the way.',
+      },
+      {
+        lead: 'What they told us.', g: 1,
+        text: ' Returning clients were filling out a whole new form to add a service they had already given us most of the information for. It was not a complaint about the product. It was the reason they were not ordering more.',
+      },
+      {
+        lead: 'The decision.', g: 2,
+        text: ' Break the forms into smaller pieces and ask a returning client only for what is new. The work was in the flow rather than the interface.',
+      },
+      {
+        lead: 'Result.', g: 3,
+        text: ' A returning client can add a service without starting again. Newly added services now account for 12% of all orders processed.',
+      },
+      {
+        lead: 'The second thing those calls produced.', g: 3, cue: 'Also from those calls:',
+        text: ' Two new services now on the roadmap, a will search and a crypto liability check, both raised by clients rather than by us.',
+      },
+      {
+        lead: 'What I take from it.', g: 3,
+        text: ' The upsell problem was not a pricing or positioning problem. It was six minutes of re-typing.',
+      },
+    ],
+  },
+  {
+    id: 'eshops',
+    fig: 'basket',
+    figLabel: 'Line figure: a wire basket, for a self-service store.',
+    opener: 'A self-service gifting store for corporate buyers who wanted control, built in place of a portal that needed a person behind every order.',
+    key: { value: '$600K', note: 'incremental monthly revenue within six months (2024)' },
+    summary: [
+      ['Problem', 'Corporate gifting ran as an account-managed business, with a person on our side behind every order.'],
+      ['Call', 'Testing showed two kinds of buyer. E-Shops gave the self-directed one a white-labelled store, with account management still inside it. SwagMagic, which depended on the team handling everything, was killed.'],
+      ['Result', '30% adoption among top-tier enterprise accounts, and $600K incremental monthly revenue within six months (2024).'],
+    ],
+    contents: 'self-serve, 30% adoption',
+    title: 'E-Shops / SwagMagic',
+    stamps: [
+      { tone: 'delivered', label: 'E-Shops delivered' },
+      { tone: 'halted', label: 'SwagMagic killed' },
+    ],
+    meta: 'SnackMagic / Stadium · 2020–24',
+    body: [
+      {
+        lead: 'The assumption.', g: 1, cue: 'The assumption:',
+        text: ' Corporate gifting was an account-managed business. A customer told us what they wanted and a person on our side made it happen: orders by email, fulfilment by phone, a human in every loop.',
+      },
+      {
+        lead: 'What testing showed.', g: 1,
+        text: ' An A/B test put both routes in front of customers and measured which one they adopted and which one they said they preferred. Some customers do want to be reached out to and have things handled for them. Others want control, and would rather set things up themselves than raise a request with anyone. One buyer, we thought. Two buyers, it turned out.',
+      },
+      {
+        lead: 'The decision.', g: 2,
+        text: ' Build E-Shops for the self-directed buyer: a white-labelled self-service store where a company places orders and sends invites itself, with account management still available inside it for the customers who want that. SwagMagic, a simpler ordering portal that depended on the customer team handling everything behind it, was killed. That was not one person’s call. The test made it.',
+      },
+      {
+        lead: 'Result.', g: 3,
+        text: ' 30% adoption among top-tier enterprise accounts, and $600K incremental monthly revenue within six months (2024).',
+      },
+      {
+        lead: 'What I take from it.', g: 3,
+        text: ' We had not built the wrong product. We had assumed one customer where there were two, and the test was cheaper than the assumption.',
+      },
+    ],
+  },
+  {
     id: 'payroll',
+    fig: 'plug',
+    figLabel: 'Line figure: a plug that stops short of its socket, for an AI build with no access to its source data.',
+    opener: 'An AI approach to payroll enquiries that I stopped when its eval missed the threshold, replaced by a rule-based tracker.',
+    key: { value: '53%', note: 'eval pass rate, against a 70% threshold set before the build' },
+    summary: [
+      ['Problem', 'Enquiries arrived as scattered email and took three days to close by hand. There was no API access to the payroll system.'],
+      ['Call', 'The pass threshold was 70%, written down before the build. After a full data cleanup the eval capped at 53%, so I killed the AI approach and shipped a rule-based, human-in-the-loop tracker.'],
+      ['Result', 'Enquiries now close in one to two days instead of three.'],
+    ],
     contents: '3 days → 1–2',
     title: 'AI Payroll Automation',
     stamp: { tone: 'halted', label: 'Killed' },
@@ -790,184 +973,6 @@ const CASES = [
       },
     ],
   },
-  {
-    id: 'eshops',
-    contents: 'self-serve, 30% adoption',
-    title: 'E-Shops / SwagMagic',
-    stamps: [
-      { tone: 'delivered', label: 'E-Shops delivered' },
-      { tone: 'halted', label: 'SwagMagic killed' },
-    ],
-    meta: 'SnackMagic / Stadium ・ 2020–24',
-    body: [
-      {
-        lead: 'The assumption.', g: 1, cue: 'The assumption:',
-        text: ' Corporate gifting was an account-managed business. A customer told us what they wanted and a person on our side made it happen: orders by email, fulfilment by phone, a human in every loop.',
-      },
-      {
-        lead: 'What testing showed.', g: 1,
-        text: ' An A/B test put both routes in front of customers and measured which one they adopted and which one they said they preferred. Some customers do want to be reached out to and have things handled for them. Others want control, and would rather set things up themselves than raise a request with anyone. One buyer, we thought. Two buyers, it turned out.',
-      },
-      {
-        lead: 'The decision.', g: 2,
-        text: ' Build E-Shops for the self-directed buyer: a white-labelled self-service store where a company places orders and sends invites itself, with account management still available inside it for the customers who want that. SwagMagic, a simpler ordering portal that depended on the customer team handling everything behind it, was killed. That was not one person’s call. The test made it.',
-      },
-      {
-        lead: 'Result.', g: 3,
-        text: ' 30% adoption among top-tier enterprise accounts, and $600K incremental monthly revenue within six months (2024).',
-      },
-      {
-        lead: 'What I take from it.', g: 3,
-        text: ' We had not built the wrong product. We had assumed one customer where there were two, and the test was cheaper than the assumption.',
-      },
-    ],
-  },
-  {
-    id: 'nav',
-    contents: '90% unattended',
-    title: 'Agentic NAV Reconciliation',
-    stamp: { tone: 'delivered', label: 'Delivered' },
-    meta: 'EPIC Investment Partners · 2024–',
-    diagram: 'nav',
-    time: {
-      label: 'Reconciliation cycle',
-      beforeLabel: '4 hours',
-      afterLabel: '30 minutes',
-      ratio: 0.125,
-    },
-    body: [
-      {
-        lead: 'The problem.', g: 1,
-        text: ' NAV reconciliation ran across four source data feeds and took four hours a cycle. A mistake here is not a rounding error; it carries penalty exposure into the hundreds of thousands of pounds.',
-      },
-      {
-        lead: 'The option I rejected.', g: 2, cue: 'The option I rejected:',
-        text: ' Put an LLM across every mismatch. Most NAV mismatches are deterministic. Sending them through a probabilistic system costs more, runs slower, and produces a worse audit trail for the cases that were never ambiguous.',
-      },
-      {
-        lead: 'The decision.', g: 2, cue: 'The decision:',
-        text: ' Hybrid, with the cheap path first. Structured rule lookups resolve standard mismatches. Only on rule failure does an investigation agent activate: semantic reasoning over Pinecone vector embeddings, determining the likely cause of the mismatch. It flags findings for human review. It does not auto-resolve.',
-      },
-      {
-        lead: 'Result.', g: 3,
-        text: ' Ninety percent of mismatches clear unattended. The remaining ten reach a person with a likely cause already attached, and 70% of those are approved as they stand. Cycle time went from four hours to thirty minutes. Output quality spot-checked via LLM-as-judge review. These are operational figures from running the system, not a formal audited evaluation.',
-      },
-      {
-        lead: 'What I take from it.', g: 3,
-        text: ' Autonomy is cheapest where the answer was never ambiguous. Rules take those cases, the model takes the ones needing judgment, and a person sees only what neither settled.',
-      },
-    ],
-  },
-  {
-    id: 'kyc',
-    contents: '30/day → 300+ capacity',
-    title: 'KYC Extraction: Choosing the Model',
-    stamp: { tone: 'delivered', label: 'Delivered' },
-    meta: 'EPIC Investment Partners · 2024–',
-    time: {
-      label: 'KYC forms processed per day',
-      beforeLabel: '30/day',
-      afterLabel: '300+/day capacity',
-      beforeRatio: 0.1,
-      ratio: 1,
-    },
-    body: [
-      {
-        lead: 'The problem.', g: 1,
-        text: ' KYC forms were keyed in by hand, around fifteen minutes each. Any model could plausibly do the extraction. The question was which one to put into production, and how to know rather than guess.',
-      },
-      {
-        lead: 'How I decided to find out.', g: 1,
-        text: ' A golden dataset, built before any model was chosen: 50 documents, 100+ fields each, scored field by field against the operations team\u2019s own manual extraction. That is 5,000+ field-level comparisons, and it made the question answerable instead of arguable.',
-      },
-      {
-        lead: 'The field.', g: 1,
-        text: ' Six frontier models, benchmarked through OpenRouter \u2014 ChatGPT, Claude Sonnet, Grok, Gemini, Kimi and GLM.',
-      },
-      {
-        lead: 'The decision.', g: 2,
-        text: ' Google Document AI with Gemini Flash. Chosen on cost, effectiveness and accuracy together rather than accuracy alone: at this volume the difference between models is paid every single day, and a marginally better score is not worth an unbounded bill.',
-      },
-      {
-        lead: 'Result.', g: 3,
-        text: ' In production across 12 document types. The five-person team was clearing about thirty forms a day; capacity is now over three hundred a day with no added headcount, and actual run-rate sits at seven to eight hundred a week against real demand. Manual entry per form fell from fifteen minutes to under three. Clean-pass runs above 90% on UK English-language documents and around 70% on German, French and Swiss ones; the rest are handled by hand.',
-      },
-      {
-        lead: 'What I take from it.', g: 3,
-        text: ' Build the golden set before picking the model. Once the scoring is fixed and public, model choice stops being a matter of taste and becomes a matter of arithmetic \u2014 and the arithmetic usually includes a cost column that the benchmark leaderboards leave out.',
-      },
-    ],
-  },
-  {
-    id: 'portal',
-    contents: 'new services 12% of orders',
-    title: 'Client Portal',
-    stamp: { tone: 'delivered', label: 'Delivered' },
-    meta: 'EPIC Investment Partners ・ 2024–',
-    body: [
-      {
-        lead: 'Where it came from.', g: 1,
-        text: ' Twelve to fifteen client interviews, and close to a hundred more clients reached by email. None of it was measuring adoption. It was collating what was in the way.',
-      },
-      {
-        lead: 'What they told us.', g: 1,
-        text: ' Returning clients were filling out a whole new form to add a service they had already given us most of the information for. It was not a complaint about the product. It was the reason they were not ordering more.',
-      },
-      {
-        lead: 'The decision.', g: 2,
-        text: ' Break the forms into smaller pieces and ask a returning client only for what is new. The work was in the flow rather than the interface.',
-      },
-      {
-        lead: 'Result.', g: 3,
-        text: ' A returning client can add a service without starting again. Newly added services now account for 12% of all orders processed.',
-      },
-      {
-        lead: 'The second thing those calls produced.', g: 3, cue: 'Also from those calls:',
-        text: ' Two new services now on the roadmap, a will search and a crypto liability check, both raised by clients rather than by us.',
-      },
-      {
-        lead: 'What I take from it.', g: 3,
-        text: ' The upsell problem was not a pricing or positioning problem. It was six minutes of re-typing.',
-      },
-    ],
-  },
-  {
-    id: 'profiles',
-    contents: '12 hours → 90 minutes',
-    title: 'Multi-Agent Investment Profiles',
-    stamp: { tone: 'delivered', label: 'Delivered' },
-    meta: 'EPIC Investment Partners · 2024–',
-    diagram: 'mcp',
-    time: {
-      label: 'Time to assemble a short profile',
-      beforeLabel: '12 hours',
-      afterLabel: '90 minutes',
-      ratio: 0.125,
-    },
-    body: [
-      {
-        lead: 'The problem.', g: 1,
-        text: ' Short investment profiles for multi-million dollar pitches took twelve hours to assemble, with the underlying data sitting in Dynamo, a legacy CRM. The first version ingested that data from a PDF downloaded off the Dynamo site, and hallucinated numbers often enough that the output could not be trusted unread.',
-      },
-      {
-        lead: 'The constraint that shaped everything.', g: 1,
-        text: ' This is a document where a wrong figure is not a formatting error.',
-      },
-      {
-        lead: 'The decision.', g: 2,
-        text: ' I replaced the PDF ingestion with a custom Model Context Protocol server on internal infrastructure, integrating Dynamo over REST against an OpenAPI spec, so the workflow reads from the record rather than from the model’s memory. Two rules carry the rest: every number is pulled and verified twice, independently, and any number without a citation behind it is flagged rather than written. Prompt routing and context-window optimisation cut token usage by around 40%.',
-      },
-      {
-        lead: 'The shape of it.', g: 2,
-        text: ' Two research agents, one for financial detail and one for people, the second wired to Apify. A collator merges their output into a single source of truth. A checker verifies every citation and reviews the flags the research agents raised. A person then reviews content and facts, and only after that does a presentation agent build the deck. After QA, a director agent takes the directors’ feedback on the finished output; after roughly thirty runs it carries most of it.',
-      },
-      { lead: 'Result.', g: 3, text: ' Twelve hours to ninety minutes.' },
-      {
-        lead: 'What I take from it.', g: 3,
-        text: ' The gate is a design decision, not a safety layer. At the start no figure reached a director that a person had not verified. The final agent took directors’ feedback across runs until the changes they asked for dropped sharply, and the manager review that sat before them came out. Autonomy moved where it was earned and held where it was not.',
-      },
-    ],
-  },
 ]
 
 const WORK = [
@@ -980,28 +985,28 @@ const WORK = [
   {
     name: 'Whittard Analytics Dashboard',
     meta: 'EPIC portfolio company · 2024–',
-    text: ' consolidated Island Pacific retail data, WSSI and warehouse Excel into one Databricks source of truth with a LangChain NL-to-SQL layer. Replaced per-team spreadsheets across procurement, warehouse, stores, shipment.',
+    text: ' consolidated retail, stock-planning and warehouse data into one Databricks source of truth with a LangChain NL-to-SQL layer, replacing per-team spreadsheets across procurement, warehouse, stores and shipment. It informs seven-figure (GBP) stock decisions. A TimesFM forecasting layer is approved for production; on the public M5 benchmark it showed 16–24% lower error than the best traditional baseline.',
     stamps: [
-      { tone: 'halted', label: 'Prototype' },
-      { tone: 'halted', label: 'TimesFM in development' },
+      { tone: 'delivered', label: 'Delivered' },
+      { tone: 'delivered', label: 'TimesFM approved for production' },
     ],
   },
   {
     name: 'Monolith to microservices',
-    meta: 'EPIC Investment Partners · 2024–',
+    meta: 'Legalads (EPIC Investment Partners) · 2024–',
     text: ' legacy PHP to event-driven Node.js, phased zero-downtime. 3× API concurrency, 50 to 150+ concurrent requests.',
     stamps: [{ tone: 'halted', label: 'In progress' }],
   },
   {
     name: 'AppSec and third-party audit',
     meta: 'EPIC Investment Partners · 2024–',
-    text: ' established the firm’s first AppSec process; initiated and drove a third-party VAPT and SOC 2 / GDPR review to completion. Critical vulnerabilities 12 to zero over six months.',
+    text: ' established the firm’s first AppSec process; initiated and drove a third-party VAPT and SOC 2 / GDPR review to completion.',
     stamps: [{ tone: 'delivered', label: 'Delivered' }],
   },
   {
     name: 'AI Personalization Engine',
     meta: 'SnackMagic / Stadium · 2020–24',
-    text: ' collaborative-filtering recommender built from scratch in 12 weeks. AOV $45 to $55, a 22% lift, and $300K incremental monthly revenue (2024) — validated over an 8-week A/B test, 15,000 users per cohort, at 95% confidence.',
+    text: ' collaborative-filtering recommender built from scratch in 12 weeks. AOV $45 to $55, a 22% lift, and $300K incremental monthly revenue (2024), validated over an 8-week A/B test, 15,000 users per cohort, at 95% confidence.',
     stamps: [{ tone: 'delivered', label: 'Delivered' }],
   },
 ]
@@ -1026,12 +1031,41 @@ const SCOPE = [
   {
     key: 'Forum',
     value:
-      'Presents technical initiatives to a fortnightly forum: CEO, Chairman, managing directors.',
+      'Presents technical initiatives to a fortnightly leadership forum.',
   },
   {
     key: 'Firm-wide',
     value: 'AI governance and enablement. Forward-deployed with business teams.',
   },
+  {
+    key: 'Programme impact',
+    value:
+      'Automation across investment, reconciliation, KYC and compliance work freed 5 engineering FTEs for redeployment. Estimated ~£50–60K a year in operational savings.',
+  },
+]
+
+const TIMELINE = [
+  {
+    when: 'Jul 2024 – now',
+    org: 'EPIC Investment Partners',
+    where: 'UK firm · remote, with GCC office access in Noida',
+    role: 'Senior Technical Product Manager (AI Platform)',
+    note: 'First product manager in the firm’s history.',
+  },
+  {
+    when: 'Feb 2020 – Jun 2024',
+    org: 'SnackMagic / Stadium',
+    where: 'US startup · remote, with GCC office access in Delhi',
+    role: 'Product Manager, Growth & New Revenue',
+    note: 'Previously Associate PM & QA Lead (Feb 2020 – Dec 2022). Employee #8.',
+  },
+]
+
+const STATS = [
+  { value: '90%', note: 'of NAV mismatches cleared unattended', href: '#nav' },
+  { value: '12h → 90m', note: 'to assemble an investment profile', href: '#profiles' },
+  { value: '10×', note: 'KYC capacity, with no added headcount', href: '#kyc' },
+  { value: '$0 → $20M', note: 'ARR in eight months at SnackMagic, where I joined as employee #8', href: '#background' },
 ]
 
 const ESSAY = [
@@ -1073,17 +1107,107 @@ function ThresholdFigure() {
   )
 }
 
+const RESUME = './resume/Vishal_Diwan_Resume.pdf'
+
+const ZONES = [
+  ['Vishal Diwan', '.masthead'],
+  ['Background', '#background'],
+  ['Case studies', '#cases'],
+  ['How I work', '#how'],
+  ['Selected work', '#work'],
+  ['Writing', '#writing'],
+  ['Contact', '#contact'],
+]
+
+function Stamps({ c }) {
+  const list = c.stamps || [c.stamp]
+  return (
+    <span className="case-stamps">
+      {list.map((st) => (
+        <Stamp tone={st.tone} key={st.label}>
+          {st.label}
+        </Stamp>
+      ))}
+    </span>
+  )
+}
+
+/* A case study reads as a summary first: what was wrong, the call, what
+   happened, and one number. Everything else, the diagram and the full
+   account, sits behind "Read the full case". Nothing was cut. */
+function CaseStudy({ c }) {
+  return (
+    <article className="case" id={c.id}>
+      <div className="case-headblock">
+        <div className="case-head">
+          <h3>{c.title}</h3>
+          <Stamps c={c} />
+        </div>
+        <p className="case-team">{c.team || c.meta}</p>
+        <p className="case-opener">{c.opener}</p>
+      </div>
+
+      <aside className="case-aside">
+        <p className="case-key">
+          <span className="case-key-value">{c.key.value}</span>
+          <span className="case-key-note">{c.key.note}</span>
+        </p>
+        <CaseFigure name={c.fig} label={c.figLabel} />
+        {c.time ? <TimeBar {...c.time} /> : null}
+      </aside>
+
+      <div className="case-bodyblock">
+        <dl className="case-sum">
+          {c.summary.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <details className="more case-more">
+          <summary>Read the full case</summary>
+          {c.figure ? <ThresholdFigure /> : null}
+          {c.diagram === 'nav' ? <NavDiagram /> : null}
+          {c.diagram === 'mcp' ? <McpDiagram /> : null}
+          {c.id === 'eshops' ? <TwoBuyers /> : null}
+          {c.id === 'portal' ? <FormSplit /> : null}
+          <div className="case-body">
+            {GROUPS.map(([g, label]) => {
+              const parts = c.body.filter((p) => p.g === g)
+              if (!parts.length) return null
+              return (
+                <p key={g}>
+                  <b>{label}</b>
+                  {parts.map((p) => (
+                    <span key={p.lead}>
+                      {p.cue ? <i className="cue">{' ' + p.cue}</i> : null}
+                      {p.text}
+                    </span>
+                  ))}
+                </p>
+              )
+            })}
+          </div>
+        </details>
+      </div>
+    </article>
+  )
+}
+
 function App() {
   const progressRef = useRef(null)
-  const [artKey, setArtKey] = useState('masthead')
+  const [zone, setZone] = useState('Vishal Diwan')
+  const [active, setActive] = useState(null)
 
   useEffect(() => {
     const root = document.documentElement
     root.classList.add('reveal-ready')
 
+    // .in only starts the small draw-ins (bars, curves, glyphs). No content
+    // is ever hidden while it waits for this.
     const els = Array.from(document.querySelectorAll('.reveal-el'))
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
     const revealAll = () => els.forEach((el) => el.classList.add('in'))
 
     let observer
@@ -1103,65 +1227,49 @@ function App() {
         { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
       )
       els.forEach((el) => {
-        // Anything already in view (or scrolled past) shows immediately —
-        // never wait on an observer for content the reader can already see.
         if (el.getBoundingClientRect().top < window.innerHeight) {
           el.classList.add('in')
         } else {
           observer.observe(el)
         }
       })
-      // Last resort: if an observer callback never lands, the page must not
-      // be left with invisible content.
       safety = window.setTimeout(revealAll, 4000)
     }
 
     const parallax = reduce ? [] : Array.from(document.querySelectorAll('[data-parallax]'))
-    const motifs = reduce
-      ? []
-      : Array.from(document.querySelectorAll('.motif[data-mode="drift"]'))
+    const cases = Array.from(document.querySelectorAll('.case'))
     let ticking = false
 
     const paint = () => {
       ticking = false
+      const vh = window.innerHeight
       const bar = progressRef.current
       if (bar) {
-        const max = document.body.scrollHeight - window.innerHeight
+        const max = document.body.scrollHeight - vh
         const p = max > 0 ? Math.min(window.scrollY / max, 1) : 0
         bar.style.transform = `scaleX(${p})`
       }
-      // Which artwork owns the viewport right now
-      const zones = [
-        ['masthead', '.masthead'],
-        ['payroll', '#payroll'],
-        ['chosen', '#chosen'],
-        ['basis', '.basis'],
-        ['writing', '.essay'],
-      ]
-      let current = 'masthead'
-      zones.forEach(([key, sel]) => {
+
+      let current = ZONES[0][0]
+      ZONES.forEach(([name, sel]) => {
         const el = document.querySelector(sel)
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.55) {
-          current = key
-        }
+        if (el && el.getBoundingClientRect().top < vh * 0.55) current = name
       })
-      setArtKey(current)
+      setZone(current)
 
-      const mid = window.innerHeight / 2
-
-      // Each drifting motif moves against the scroll at its own rate, so the
-      // margins never travel as one slab.
-      motifs.forEach((el) => {
-        const rect = el.getBoundingClientRect()
-        if (rect.bottom < -300 || rect.top > window.innerHeight + 300) return
-        const rate = parseFloat(el.style.getPropertyValue('--rate')) || 0.05
-        const d = ((rect.top - mid) / mid) * -1 * rate * 900
-        el.style.transform = `translateY(${d.toFixed(1)}px) rotate(${el.style.getPropertyValue('--tilt')})`
+      // The case whose heading has passed the upper part of the screen
+      // is the one being read.
+      let reading = null
+      cases.forEach((el) => {
+        const r = el.getBoundingClientRect()
+        if (r.top < vh * 0.45 && r.bottom > vh * 0.2) reading = el.id
       })
+      setActive(reading)
+
+      const mid = vh / 2
       parallax.forEach((el) => {
         const rect = el.getBoundingClientRect()
-        if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return
-        // Drift the dividers slightly against the scroll so the page has depth.
+        if (rect.bottom < -200 || rect.top > vh + 200) return
         el.style.transform = `translateY(${((rect.top - mid) / mid) * -9}px)`
       })
     }
@@ -1192,440 +1300,390 @@ function App() {
       <div className="runhead">
         <div className="runhead-left">
           <Monogram />
-          <a href="#contents" aria-hidden="true">
-            {artKey === 'masthead' ? 'Vishal Diwan' : artKey}
+          <a href="#top" aria-hidden="true" tabIndex={-1} className="runhead-zone">
+            {zone}
           </a>
         </div>
         <nav className="runhead-nav" aria-label="Quick links">
+          <a href="#cases">Cases</a>
           <a href="#scope">Scope</a>
           <a href="#contact">Contact</a>
-          <a href="./resume/Vishal_Diwan_Resume.pdf" target="_blank" rel="noreferrer">
+          <a href={RESUME} target="_blank" rel="noreferrer">
             Résumé
           </a>
         </nav>
       </div>
 
-      <header className="masthead">
+      <header className="masthead" id="top">
         <Motif src={ROSETTE} x={505} top={30} size={280} mode="spin" dur={210} opacity={0.5} />
-        <div className="col">
-          <p className="greeting">Hello — I’m</p>
-          <h1>Vishal Diwan</h1>
-          <p className="positioning">
-            Product and AI platforms. Systems that run in production where being
-            wrong has a price.
-          </p>
-          <p className="role">
-            Senior Technical Product Manager (AI Platform), EPIC Investment
-            Partners.
-          </p>
-          <p className="standfirst">
-            I put AI into production where a wrong figure has a price. The work
-            is deciding how much of it runs unattended.
-          </p>
-          <p className="hero-links">
-            <a href="./resume/Vishal_Diwan_Resume.pdf" target="_blank" rel="noreferrer">
-              Résumé (PDF)
-            </a>
-            <a href="#contact">Contact</a>
-          </p>
+        <div className="wrap hero">
+          <div className="hero-text">
+            <h1>Vishal Diwan</h1>
+            <p className="positioning">
+              I put AI into production where a wrong figure has a price, and
+              decide how much of it runs unattended.
+            </p>
+            <p className="role">
+              Senior Technical Product Manager (AI Platform), EPIC Investment
+              Partners. Fintech and regtech, 6+ years in product.
+              <span className="role-where">
+                Delhi NCR, India · open to Bengaluru, Hyderabad and remote
+              </span>
+            </p>
+            <p className="hero-links">
+              <a href="#cases">Case studies</a>
+              <a href={RESUME} target="_blank" rel="noreferrer">
+                Résumé (PDF)
+              </a>
+              <a href="#contact">Contact</a>
+            </p>
+          </div>
+          <div className="hero-art">
+            <Field />
+          </div>
         </div>
-        <div className="col">
-          <Field />
-        </div>
-      </header>
-
-      <div className="col">
-        <Curve index={0} />
-      </div>
-
-      <section className="section reveal-el">
-        <Motif src={BRAID} x={-470} top={210} size={380} mode="breathe" dur={58} tilt={-8} opacity={0.42} />
-        <div className="col prose">
-          <p>
-            In 2020 I joined a lunch-delivery startup in New York as employee
-            number eight. Two months in, the pandemic ended the lunches; we
-            pivoted to corporate gifting and went from zero to $20M ARR in
-            eight months. I grew from product analyst into PM, shipping four
-            products from nothing, and built the release and testing
-            infrastructure along the way.
-          </p>
-          <p>
-            In 2024 I became the first Product Manager in EPIC Investment
-            Partners’ history — a UK fund administration business with decades
-            of operating history and no product function. Speed was not the
-            constraint here. Being wrong was.
-          </p>
-          <p className="pull">
-            That is where the AI work started, and the question underneath all of
-            it is the same one every time: how much of this should run without a
-            person watching.
-          </p>
-        </div>
-      </section>
-
-      <section className="section reveal-el" id="contents">
-        <div className="col">
-          <span className="section-label">Contents</span>
-          <ul className="contents">
-            {CASES.filter((c) => c.id !== 'profiles').map((c) => (
-              <li key={c.id}>
-                <a href={`#${c.id}`}>
-                  <span className="contents-name">{c.title}</span>
-                  <span className="contents-result">{c.contents}</span>
-                  {c.stamps ? (
-                    <Stamp tone={c.stamps[0].tone}>{c.stamps[0].label}</Stamp>
-                  ) : (
-                    <Stamp tone={c.stamp.tone}>{c.stamp.label}</Stamp>
-                  )}
+        <div className="wrap">
+          <ul className="stats" aria-label="Results at a glance">
+            {STATS.map((st) => (
+              <li key={st.value}>
+                <a href={st.href}>
+                  <span className="stat-value">{st.value}</span>
+                  <span className="stat-note">{st.note}</span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
-      </section>
+      </header>
 
-      <div className="col">
-        <Curve index={2} />
+      <div className="wrap">
+        <Curve index={0} />
       </div>
 
-      <section className="section reveal-el">
-        <Motif src={CONTOURS} x={-455} top={120} size={250} mode="spin" dur={260} opacity={0.4} />
-        <div className="col">
-          <span className="section-label">How I work</span>
-          <ul className="principles">
-            {PRINCIPLES.map((p, i) => (
-              <li className="principle" key={p.line}>
-                <Glyph seed={i + 3} />
-                <div>
-                  <p className="principle-line">{p.line}</p>
-                  <p className="principle-note">{p.note}</p>
-                  {i === 0 ? <AutonomyScale /> : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <div className="col">
-        <Curve index={1} />
-      </div>
-
-      <section className="section">
-        <Motif src={BRAID} x={-450} top={6900} size={400} mode="breathe" dur={80} tilt={-5} opacity={0.4} />
-        <Motif src={TRIBUTARIES} x={-465} top={4600} size={300} mode="spin" dur={240} opacity={0.55} />
-        <Motif src={BRAID} x={470} top={2600} size={420} mode="drift" rate={0.05} tilt={6} opacity={0.4} />
-        <Motif src={SEAL} x={-450} top={330} size={300} mode="spin" dur={190} opacity={0.5} />
-        <Motif src={INTERFERENCE} x={470} top={140} size={240} mode="drift" rate={0.04} tilt={4} opacity={0.32} />
-        <Motif src={SEAL} x={-460} top={60} size={230} mode="spin" dur={230} opacity={0.44} />
-        <Motif src={BRAID} x={-455} top={1900} size={360} mode="drift" rate={0.055} tilt={8} opacity={0.4} />
-        <Motif src={CONTOURS} x={465} top={180} size={340} mode="spin" dur={250} opacity={0.4} />
-        <div className="col">
-          <span className="section-label">Case studies</span>
-        </div>
-        {CASES.map((c, i) => (
-          <article className="case reveal-el" id={c.id} key={c.title}>
-            <div className="col">
-              <div className="case-head">
-                <h3>{c.title}</h3>
-                {c.stamps ? (
-                  <span className="case-stamps">
-                    {c.stamps.map((st) => (
-                      <Stamp tone={st.tone} key={st.label}>
-                        {st.label}
-                      </Stamp>
-                    ))}
-                  </span>
-                ) : (
-                  <Stamp tone={c.stamp.tone}>{c.stamp.label}</Stamp>
-                )}
-              </div>
-              {c.team || c.meta ? (
-                <p className="case-team">{c.team || c.meta}</p>
-              ) : null}
-              {c.figure ? <ThresholdFigure /> : null}
-              {c.diagram === 'nav' ? <NavDiagram /> : null}
-              {c.diagram === 'mcp' ? <McpDiagram /> : null}
-              {c.id === 'eshops' ? <TwoBuyers /> : null}
-              {c.id === 'portal' ? <FormSplit /> : null}
-              <div className="case-body">
-                {GROUPS.map(([g, label]) => {
-                  const parts = c.body.filter((p) => p.g === g)
-                  if (!parts.length) return null
-                  return (
-                    <p key={g}>
-                      <b>{label}</b>
-                      {parts.map((p) => (
-                        <span key={p.lead}>
-                          {p.cue ? <i className="cue">{' ' + p.cue}</i> : null}
-                          {p.text}
-                        </span>
-                      ))}
-                    </p>
-                  )
-                })}
-              </div>
-              {c.time ? <TimeBar {...c.time} /> : null}
-              <a className="to-contents" href="#contents">
-                &#8593; contents
-              </a>
-              {i < CASES.length - 1 ? <Curve index={i + 2} /> : null}
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <div className="col">
-        <Curve index={1} />
-      </div>
-
-
-      <section className="section reveal-el">
-        <Motif src={SEAL} x={-455} top={90} size={290} mode="spin" dur={205} opacity={0.5} />
-        <Motif src={CONTOURS} x={470} top={760} size={300} mode="breathe" dur={74} tilt={-4} opacity={0.4} />
-        <div className="col prose">
-          <span className="section-label">Infrastructure</span>
-          <FourPrimitives />
-          <p>
-            <b>Evals.</b> Evals are test cases. Nothing more exotic than that:
-            assertions that keep refining as you learn what breaks. We built a
-            harness to choose an extraction model, 5,000+ field-level comparisons
-            across six models, and then had no cheap way to keep it running. So
-            it picked a winner and stopped. The gap is not the eval. It is that
-            nothing made re-running it as automatic as a test suite.
-          </p>
-          <p>
-            <b>Cost.</b> The most expensive thing we ran was document extraction.
-            The saving did not come from a cheaper model or a spend cap. It came
-            from converting documents to markdown with libraries before anything
-            reached the model, so the tokens were never spent. A per-request
-            ceiling stops a runaway; it does not tell you which workload is
-            expensive or what to do about it. The cheapest token is the one you
-            don’t send.
-          </p>
-          <p>
-            <b>Escalation.</b> Alerts get dismissed. So the flags sit in the
-            architecture instead: they raise on their own and come down only on
-            human intervention, which means a failure blocks the path rather than
-            joining a queue. A durable failure state with an owner. No framework
-            offered one.
-          </p>
-          <p>
-            <b>Memory.</b> A reviewer’s correction routes back to the agent that
-            produced the error and is written into that agent’s memory file as a
-            known issue, loaded on the next run. It is infrastructure, not a
-            triage step. A couple of hundred runs in, the memory is the product of
-            the review team rather than of the prompt. That is the primitive I
-            most wanted and had to build: a way for a human correction to change
-            the next run without anyone editing a prompt.
-          </p>
-        </div>
-      </section>
-
-      <div className="col">
-        <Curve index={2} />
-      </div>
-
-      <section className="section reveal-el" id="chosen">
-        <Motif src={TRIBUTARIES} x={470} top={150} size={330} mode="breathe" dur={72} tilt={4} opacity={0.6} />
-        <div className="col prose">
-          <span className="section-label">How the work got chosen</span>
-          <p>
-            Most results here are time figures rather than scale figures. The
-            binding constraint in this business is not throughput ceiling, it is
-            what a mistake costs: a reconciliation error carries penalty exposure
-            into the hundreds of thousands of pounds.
-          </p>
-          <ThreeDrivers />
-          <p>
-            None of this started as an AI project. It started as a programme to
-            review and automate administration processes across three areas of
-            the business, and the interesting decisions were about which three
-            and in what order.
-          </p>
-          <p>
-            <b>Penalty exposure first.</b> Reconciliation was picked because
-            rules already existed and people were checking against them by hand,
-            copy-pasting between sources into spreadsheets. The work was well
-            defined and the cost of getting it wrong was high. That combination
-            is the strongest case for automation there is.
-          </p>
-          <p>
-            <b>Then capacity.</b> Onboarding checks were the bottleneck: a team
-            of five clearing about thirty forms a day, a backlog behind them, and
-            orders being turned away for lack of throughput. Here volume was the
-            point.
-          </p>
-          <p>
-            <b>Then auditability.</b> Payroll processing is client-facing service
-            work rather than product. It is still largely manual, deliberately.
-            What it needed was a trail, not a model.
-          </p>
-          <p>
-            Three areas, three different reasons, each stated before the build.
-            Roadmap and KPIs are set quarterly. In practice priorities move on a
-            two-week cycle, which is why the team works in sprints against a
-            quarterly frame. Every technical initiative goes to a fortnightly
-            forum with the CEO, Chairman and the managing directors who own each
-            area. I present the case and take the questions.
-          </p>
-          <p>
-            A small team does not get to build things and throw them away, so the
-            killing happens before the building. I prototype everything myself,
-            and a prototype exists to answer three questions: will the business
-            actually adopt this, how much time does it really save, and what
-            should we not build. A warehouse automation flow died that way. So
-            did an attempt to clean incoming data from scattered sources without a
-            person in the loop.
-          </p>
-          <p>
-            We still write epics. We stopped writing PRDs. A working demo, built
-            with AI in the time a document would have taken, settles arguments a
-            document cannot.
-          </p>
-          <p>
-            A process that lives in one person’s head leaves when they do, and
-            the ones that get abandoned are the ones nobody else could run. So
-            the settings sit with the teams that use them, and what is running is
-            written down where the business can see it. The test is not whether
-            it works while I am watching it.
-          </p>
-        </div>
-      </section>
-
-      <section className="section reveal-el" id="scope">
-        <Motif src={CONTOURS} x={465} top={1500} size={270} mode="spin" dur={270} opacity={0.38} />
-        <div className="col">
-          <span className="section-label">Scope</span>
-          <div className="scope">
-            {SCOPE.map((row) => (
-              <div className="scope-row" key={row.key}>
-                <p className="scope-key">{row.key}</p>
-                <p className="scope-val">
-                  {row.value}
-                  {row.stamp ? (
-                    <Stamp tone={row.stamp.tone}>{row.stamp.label}</Stamp>
-                  ) : null}
+      <section className="section" id="background">
+        <div className="wrap sec-grid">
+          <div className="rail">
+            <h2 className="section-title">Background</h2>
+          </div>
+          <div className="content">
+            <div className="split">
+              <div className="prose">
+                <p>
+                  In 2020 I joined a US-headquartered lunch-delivery startup as
+                  employee number eight, working from Delhi. Two months in, the
+                  pandemic ended the lunches; we pivoted to corporate gifting,
+                  and the company went from zero to $20M ARR in eight months. I
+                  grew from Associate PM and QA lead into Product Manager,
+                  shipping four products from nothing and building the release
+                  and testing infrastructure along the way.
+                </p>
+                <p>
+                  In 2024 I became the first Product Manager in EPIC Investment
+                  Partners’ history: a UK fund administration business with
+                  decades of operating history and no product function. Speed
+                  was not the constraint here. Being wrong was.
+                </p>
+                <p className="pull">
+                  That is where the AI work started, and the question under all
+                  of it is the same: how much of this should run without a
+                  person watching.
                 </p>
               </div>
+              <ol className="timeline" aria-label="Roles">
+                {TIMELINE.map((t) => (
+                  <li key={t.org}>
+                    <p className="tl-when">{t.when}</p>
+                    <p className="tl-role">{t.role}</p>
+                    <p className="tl-org">{t.org}</p>
+                    <p className="tl-note">
+                      {t.where}. {t.note}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="scope" id="scope">
+              <h3 className="sub-title">Scope of the current role</h3>
+              <div className="scope-rows">
+                {SCOPE.map((row) => (
+                  <div className="scope-row" key={row.key}>
+                    <p className="scope-key">{row.key}</p>
+                    <p className="scope-val">
+                      {row.value}
+                      {row.stamp ? (
+                        <Stamp tone={row.stamp.tone}>{row.stamp.label}</Stamp>
+                      ) : null}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap">
+        <Curve index={2} />
+      </div>
+
+      <section className="section" id="cases">
+        <div className="wrap sec-grid">
+          <div className="rail">
+            <div className="rail-sticky">
+              <h2 className="section-title">Case studies</h2>
+              <nav id="contents" aria-label="Case studies">
+                <ol className="case-nav">
+                  {CASES.map((c) => {
+                    const tone = (c.stamps ? c.stamps[0] : c.stamp).tone
+                    return (
+                      <li key={c.id}>
+                        <a
+                          href={`#${c.id}`}
+                          aria-current={active === c.id ? 'true' : undefined}
+                        >
+                          <span className="case-nav-dot" data-tone={tone} aria-hidden="true" />
+                          <span className="case-nav-name">{c.title}</span>
+                          <span className="case-nav-result">{c.contents}</span>
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </nav>
+            </div>
+          </div>
+          <div className="content">
+            {CASES.map((c) => (
+              <CaseStudy c={c} key={c.id} />
             ))}
           </div>
         </div>
       </section>
 
-      <div className="col">
+      <div className="wrap">
+        <Curve index={1} />
+      </div>
+
+      <section className="section" id="how">
+        <div className="wrap sec-grid">
+          <div className="rail">
+            <h2 className="section-title">How I work</h2>
+          </div>
+          <div className="content">
+            <ul className="principles reveal-el">
+              {PRINCIPLES.map((p, i) => (
+                <li className="principle" key={p.line}>
+                  <Glyph seed={i + 3} />
+                  <div>
+                    <p className="principle-line">{p.line}</p>
+                    <p className="principle-note">{p.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <AutonomyScale />
+
+            <h3 className="sub-title">How the work got chosen</h3>
+            <div className="prose">
+              <p>
+                None of this started as an AI project. It started as a programme
+                to review and automate administration processes across three
+                areas of the business, and the interesting decisions were about
+                which three and in what order. Most results here are time
+                figures, because in this business the binding constraint is what
+                a mistake costs.
+              </p>
+            </div>
+            <ThreeDrivers />
+            <div className="trio">
+              <p>
+                <b>Penalty exposure first.</b> Reconciliation was picked because
+                rules already existed and people were checking against them by
+                hand, copy-pasting between sources into spreadsheets. The work
+                was well defined and the cost of getting it wrong was high. That
+                combination is the strongest case for automation there is.
+              </p>
+              <p>
+                <b>Then capacity.</b> Onboarding checks were the bottleneck,
+                with a backlog and orders turned away for lack of throughput.
+                Here volume was the point.
+              </p>
+              <p>
+                <b>Then auditability.</b> Payroll processing is client-facing
+                service work. It is still largely manual, deliberately. What it
+                needed was an audit trail.
+              </p>
+            </div>
+            <details className="more">
+              <summary>How decisions get made week to week</summary>
+              <div className="prose">
+                <p>
+                  Three areas, three different reasons, each stated before the
+                  build. Roadmap and KPIs are set quarterly. In practice
+                  priorities move on a two-week cycle, which is why the team
+                  works in sprints against a quarterly frame. Every technical
+                  initiative goes to a fortnightly leadership forum. I present
+                  the case and take the questions.
+                </p>
+                <p>
+                  A small team does not get to build things and throw them away,
+                  so the killing happens before the building. I build the first
+                  prototype myself where I can, and a prototype exists to answer
+                  three questions: will the business actually adopt this, how
+                  much time does it really save, and what should we not build. A
+                  warehouse automation flow died that way. So did an attempt to
+                  clean incoming data from scattered sources without a person in
+                  the loop.
+                </p>
+                <p>
+                  Working demos replaced long PRDs for early decisions; epics and
+                  specs still drive the build. A demo built with AI in the time a
+                  document would have taken settles arguments a document cannot.
+                </p>
+                <p>
+                  A process that lives in one person’s head leaves when they do,
+                  and the ones that get abandoned are the ones nobody else could
+                  run. So the settings sit with the teams that use them, and what
+                  is running is written down where the business can see it. The
+                  test is whether it works when I am not watching it.
+                </p>
+              </div>
+            </details>
+
+            <h3 className="sub-title">What I had to build</h3>
+            <FourPrimitives />
+            <div className="quad">
+              <p>
+                <b>Evals.</b> Evals are test cases: assertions that keep refining
+                as you learn what breaks. We built a harness to choose the KYC
+                extraction model and then had no cheap way to keep it running,
+                so it picked a winner and stopped. The gap was re-running it.
+                Nothing made that as automatic as a test suite.
+              </p>
+              <p>
+                <b>Cost.</b> The most expensive thing we ran was document
+                extraction. The saving came from converting documents to
+                markdown with libraries before anything reached the model, so
+                the tokens were never spent. A per-request ceiling stops a
+                runaway, but it cannot tell you which workload is expensive. The
+                cheapest token is the one you don’t send.
+              </p>
+              <p>
+                <b>Escalation.</b> Alerts get dismissed. So the flags sit in the
+                architecture instead: they raise on their own and come down only
+                on human intervention, so a failure blocks the path until
+                someone owns it. No framework offered a durable failure state
+                with an owner.
+              </p>
+              <p>
+                <b>Memory.</b> A reviewer’s correction routes back to the agent
+                that produced the error and is written into that agent’s memory
+                file as a known issue, loaded on the next run. A couple of
+                hundred runs in, most of what the agents know came from the
+                review team. That is the primitive I most wanted and had to
+                build: a way for a human correction to change the next run
+                without anyone editing a prompt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap">
         <Curve index={3} />
       </div>
 
-
-      <section className="section reveal-el essay">
-        <Motif src={TRIBUTARIES} x={470} top={2500} size={280} mode="breathe" dur={70} tilt={5} opacity={0.55} />
-        <Motif src={INTERFERENCE} x={-460} top={3600} size={290} mode="breathe" dur={76} tilt={3} opacity={0.32} />
-        <Motif src={SEAL} x={455} top={5700} size={250} mode="spin" dur={220} opacity={0.44} />
-        <Motif src={TRIBUTARIES} x={465} top={8000} size={310} mode="drift" rate={0.045} tilt={-3} opacity={0.55} />
-        <div className="col">
-          <span className="section-label">Writing</span>
-          <h3>Earned Autonomy</h3>
-          <p className="essay-standfirst">
-            Most of the judgement in AI product work is deciding what not to
-            automate, and when to wait for the technology instead of building
-            around it.
-          </p>
-          <div className="essay-body">
-            {/* The opening argument is on the page. The rest is behind an
-                expander, because a reader who skims is looking for a reason to
-                stop, not a wall to climb. The closing line is never hidden. */}
-            {ESSAY.slice(0, 3).map((para, i) => (
-              <p className={i === 0 ? 'lede' : undefined} key={para.slice(0, 40)}>
-                {para}
-              </p>
-            ))}
-            <details className="essay-more">
-              <summary>Continue reading</summary>
-              {ESSAY.slice(3, 12).map((para, i) => (
-                <p
-                  className={i === 0 || i === 4 ? 'essay-display' : undefined}
-                  key={para.slice(0, 40)}
-                >
-                  {para}
-                </p>
+      <section className="section" id="work">
+        <div className="wrap sec-grid">
+          <div className="rail">
+            <h2 className="section-title">Selected work</h2>
+          </div>
+          <div className="content">
+            <ul className="work-list">
+              {WORK.map((w) => (
+                <li className="work-item" key={w.name}>
+                  <p className="work-text">
+                    <b>{w.name}</b>
+                    {w.meta ? <span className="work-meta">{w.meta}</span> : null}
+                    {w.text}
+                  </p>
+                  <span className="work-stamps">
+                    {w.stamps.map((s) => (
+                      <Stamp tone={s.tone} key={s.label}>
+                        {s.label}
+                      </Stamp>
+                    ))}
+                  </span>
+                </li>
               ))}
-            </details>
-            <p className="essay-display">{ESSAY[12]}</p>
+            </ul>
           </div>
         </div>
       </section>
 
-      <div className="col">
+      <div className="wrap">
         <Curve index={2} />
       </div>
 
-
-      <section className="section reveal-el">
-        <Motif src={ROSETTE} x={-475} top={40} size={210} mode="spin" dur={180} opacity={0.45} />
-        <div className="col">
-          <span className="section-label">Selected work</span>
-          <ul className="work-list">
-            {WORK.map((w) => (
-              <li className="work-item" key={w.name}>
-                <p className="work-text">
-                  <b>{w.name}</b>
-                  {w.meta ? <span className="work-meta">{w.meta}</span> : null}
-                  {w.text}
-                  {w.links ? (
-                    <span className="work-links">
-                      {w.links.map((l) => (
-                        <a
-                          className="work-link"
-                          href={l.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          key={l.href}
-                        >
-                          {l.label}
-                        </a>
-                      ))}
-                    </span>
-                  ) : null}
+      <section className="section essay" id="writing">
+        <div className="wrap sec-grid">
+          <div className="rail">
+            <h2 className="section-title">Writing</h2>
+          </div>
+          <div className="content">
+            <h3>Earned Autonomy</h3>
+            <p className="essay-standfirst">
+              Most of the judgement in AI product work is deciding what not to
+              automate, and when to wait for the technology instead of building
+              around it.
+            </p>
+            <div className="essay-body">
+              {/* The opening argument is on the page; the rest is behind an
+                  expander. The closing line is never hidden. */}
+              {ESSAY.slice(0, 3).map((para, i) => (
+                <p className={i === 0 ? 'lede' : undefined} key={para.slice(0, 40)}>
+                  {para}
                 </p>
-                <span className="work-stamps">
-                  {w.stamps.map((s) => (
-                    <Stamp tone={s.tone} key={s.label}>
-                      {s.label}
-                    </Stamp>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
+              ))}
+              <details className="more">
+                <summary>Continue reading</summary>
+                {ESSAY.slice(3, 12).map((para, i) => (
+                  <p
+                    className={i === 0 || i === 4 ? 'essay-display' : undefined}
+                    key={para.slice(0, 40)}
+                  >
+                    {para}
+                  </p>
+                ))}
+              </details>
+              <p className="essay-display">{ESSAY[12]}</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="contact reveal-el" id="contact">
-        <Motif src={INTERFERENCE} x={-450} top={1050} size={260} mode="spin" dur={280} opacity={0.32} />
-        <div className="col">
-          <span className="section-label">Contact</span>
-          <ul className="contact-list">
-            <li>
-              <a href="mailto:vishaldiwan396@gmail.com">
-                vishaldiwan396@gmail.com
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://linkedin.com/in/vishaldiwan396"
-                target="_blank"
-                rel="noreferrer"
-              >
-                linkedin.com/in/vishaldiwan396
-              </a>
-            </li>
-            <li>
-              <a href="./resume/Vishal_Diwan_Resume.pdf" target="_blank" rel="noreferrer">
-                Résumé (PDF)
-              </a>
-            </li>
-          </ul>
+      <section className="section contact" id="contact">
+        <div className="wrap sec-grid">
+          <div className="rail">
+            <h2 className="section-title">Contact</h2>
+          </div>
+          <div className="content">
+            <ul className="contact-list">
+              <li>
+                <a href="mailto:vishaldiwan396@gmail.com">vishaldiwan396@gmail.com</a>
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/vishaldiwan396" target="_blank" rel="noreferrer">
+                  linkedin.com/in/vishaldiwan396
+                </a>
+              </li>
+              <li>
+                <a href={RESUME} target="_blank" rel="noreferrer">
+                  Résumé (PDF)
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
     </div>
