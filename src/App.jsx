@@ -879,7 +879,7 @@ const CASES = [
       },
       {
         lead: 'The second thing those calls produced.', g: 3, cue: 'Also from those calls:',
-        text: ' Two new services now on the roadmap, a will search and a crypto liability check, both raised by clients rather than by us.',
+        text: ' Two more services now on the roadmap, a will search and a crypto liability check, both raised by clients rather than by us.',
       },
       {
         lead: 'What I take from it.', g: 3,
