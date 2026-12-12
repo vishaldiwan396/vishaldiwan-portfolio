@@ -713,7 +713,7 @@ const CASES = [
     key: { value: '12h → 90 min', note: 'to assemble a short profile' },
     summary: [
       ['Problem', 'Short profiles for multi-million dollar pitches took twelve hours to assemble from a legacy CRM, and a wrong figure in one has a price.'],
-      ['Call', 'Read from the record through a custom MCP server. Every figure resolves to a source record; unsourced claims are held for human review. Two research agents, a collator and a checker, then a person, then the deck.'],
+      ['Decision', 'Read from the record through a custom MCP server. Every figure resolves to a source record; unsourced claims are held for human review. Two research agents, a collator and a checker, then a person, then the deck.'],
       ['Result', 'Twelve hours to ninety minutes, with token use down about 40%.'],
     ],
     contents: '12 hours → 90 minutes',
@@ -759,7 +759,7 @@ const CASES = [
     key: { value: '10×', note: 'KYC capacity, with no added headcount' },
     summary: [
       ['Problem', 'Forms were keyed in by hand at about fifteen minutes each. A team of five cleared around thirty a day, with a backlog behind them.'],
-      ['Call', 'A golden set came first: 50 documents and 5,000+ field-level comparisons across six models. Google Document AI with Gemini Flash won on cost, effectiveness and accuracy together.'],
+      ['Decision', 'A golden set came first: 50 documents and 5,000+ field-level comparisons across six models. Google Document AI with Gemini Flash won on cost, effectiveness and accuracy together.'],
       ['Result', 'Capacity went from 30 to 300+ forms a day across 12 document types, and manual entry fell to under three minutes a form.'],
     ],
     contents: '30/day → 300+ capacity',
@@ -808,7 +808,7 @@ const CASES = [
     key: { value: '90%', note: 'of mismatches cleared unattended' },
     summary: [
       ['Problem', 'Reconciliation ran across four source feeds and took four hours a cycle, and a mistake carries penalty exposure.'],
-      ['Call', 'Rule lookups clear the standard mismatches. An investigation agent runs only when a rule fails, and flags a likely cause for a person to review. It never resolves anything on its own.'],
+      ['Decision', 'Rule lookups clear the standard mismatches. An investigation agent runs only when a rule fails, and flags a likely cause for a person to review. It never resolves anything on its own.'],
       ['Result', '90% of mismatches clear unattended and the cycle went from four hours to thirty minutes. 70% of the escalations are approved as they stand.'],
     ],
     contents: '90% unattended',
@@ -853,7 +853,7 @@ const CASES = [
     key: { value: '12%', note: 'of orders now come from newly added services' },
     summary: [
       ['Problem', 'Returning clients had to fill in a whole new form to add a service they had mostly described before, and it kept them from ordering more.'],
-      ['Call', 'Break the forms into smaller pieces and ask a returning client only for what is new.'],
+      ['Decision', 'Break the forms into smaller pieces and ask a returning client only for what is new.'],
       ['Result', 'A returning client adds a service without starting again. Newly added services now account for 12% of all orders processed.'],
     ],
     contents: 'new services 12% of orders',
@@ -895,7 +895,7 @@ const CASES = [
     key: { value: '$600K', note: 'incremental monthly revenue within six months (2024)' },
     summary: [
       ['Problem', 'Corporate gifting ran as an account-managed business, with a person on our side behind every order.'],
-      ['Call', 'Testing showed two kinds of buyer. E-Shops gave the self-directed one a white-labelled store, with account management still inside it. SwagMagic, which depended on the team handling everything, was killed.'],
+      ['Decision', 'More than 25 customer discovery interviews showed two kinds of buyer. E-Shops gave the self-directed one a white-labelled store, with account management still inside it. SwagMagic, which depended on the team handling everything, was killed.'],
       ['Result', '30% adoption among top-tier enterprise accounts, and $600K incremental monthly revenue within six months (2024).'],
     ],
     contents: 'self-serve, 30% adoption',
@@ -911,12 +911,12 @@ const CASES = [
         text: ' Corporate gifting was an account-managed business. A customer told us what they wanted and a person on our side made it happen: orders by email, fulfilment by phone, a human in every loop.',
       },
       {
-        lead: 'What testing showed.', g: 1,
-        text: ' An A/B test put both routes in front of customers and measured which one they adopted and which one they said they preferred. Some customers do want to be reached out to and have things handled for them. Others want control, and would rather set things up themselves than raise a request with anyone. One buyer, we thought. Two buyers, it turned out.',
+        lead: 'What discovery showed.', g: 1,
+        text: ' More than 25 customer discovery interviews. Some customers do want to be reached out to and have things handled for them. Others want control, and would rather set things up themselves than raise a request with anyone. One buyer, we thought. Two buyers, it turned out.',
       },
       {
         lead: 'The decision.', g: 2,
-        text: ' Build E-Shops for the self-directed buyer: a white-labelled self-service store where a company places orders and sends invites itself, with account management still available inside it for the customers who want that. SwagMagic, a simpler ordering portal that depended on the customer team handling everything behind it, was killed. That was not one person’s call. The test made it.',
+        text: ' Build E-Shops for the self-directed buyer: a white-labelled self-service store where a company places orders and sends invites itself, with account management still available inside it for the customers who want that. SwagMagic, a simpler ordering portal that depended on the customer team handling everything behind it, was killed. That was not one person’s call. The interviews made it.',
       },
       {
         lead: 'Result.', g: 3,
@@ -924,7 +924,7 @@ const CASES = [
       },
       {
         lead: 'What I take from it.', g: 3,
-        text: ' We had not built the wrong product. We had assumed one customer where there were two, and the test was cheaper than the assumption.',
+        text: ' We had not built the wrong product. We had assumed one customer where there were two, and asking was cheaper than the assumption.',
       },
     ],
   },
@@ -936,7 +936,7 @@ const CASES = [
     key: { value: '53%', note: 'eval pass rate, against a 70% threshold set before the build' },
     summary: [
       ['Problem', 'Enquiries arrived as scattered email and took three days to close by hand. There was no API access to the payroll system.'],
-      ['Call', 'The pass threshold was 70%, written down before the build. After a full data cleanup the eval capped at 53%, so I killed the AI approach and shipped a rule-based, human-in-the-loop tracker.'],
+      ['Decision', 'The pass threshold was 70%, written down before the build. After a full data cleanup the eval capped at 53%, so I killed the AI approach and shipped a rule-based, human-in-the-loop tracker.'],
       ['Result', 'Enquiries now close in one to two days instead of three.'],
     ],
     contents: '3 days → 1–2',
@@ -992,6 +992,12 @@ const WORK = [
     ],
   },
   {
+    name: 'Corporate Pay Flow',
+    meta: 'EPIC Investment Partners · 2024–',
+    text: ' An internal payment platform for the corporate services team, handling hundreds of thousands of GBP a day across Europe, India and the USA: invoice ingestion, account verification and payment execution over SWIFT, with automated invoice capture. Payment processing time down about 30%.',
+    stamps: [{ tone: 'delivered', label: 'Delivered' }],
+  },
+  {
     name: 'Monolith to microservices',
     meta: 'Legalads (EPIC Investment Partners) · 2024–',
     text: ' Legacy PHP to event-driven Node.js, phased zero-downtime. 3× API concurrency, 50 to 150+ concurrent requests.',
@@ -1016,17 +1022,18 @@ const SCOPE = [
   {
     key: 'Team',
     value:
-      'Leads a 12-person cross-functional squad. 2 direct reports.',
+      'Leads a 12-person cross-functional squad across engineering, data, QA and design. 2 direct reports: a product analyst and an AI developer.',
+  },
+  {
+    key: 'Hiring',
+    value:
+      'Hired 6–7 people, including all of EPIC’s QA and product hires and about half the development team.',
   },
   {
     key: 'P&L',
     value:
       'Legalads, an EPIC-acquired solicitor SaaS subsidiary. £8M ARR, 1,000+ solicitor firm customers. Mandate to £10M over 18 months.',
     stamp: { tone: 'halted', label: 'In progress' },
-  },
-  {
-    key: 'Built from zero',
-    value: 'Product function. PM process. AI governance.',
   },
   {
     key: 'Forum',
@@ -1050,16 +1057,31 @@ const TIMELINE = [
     org: 'EPIC Investment Partners',
     where: 'UK firm · remote, with GCC office access in Noida',
     role: 'Senior Technical Product Manager (AI Platform)',
-    note: 'First product manager in the firm’s history.',
+    note: 'Founding Product Manager: set up the product function, PM process and AI governance from scratch.',
   },
   {
     when: 'Feb 2020 – Jun 2024',
     org: 'SnackMagic / Stadium',
     where: 'US startup · remote, with GCC office access in Delhi',
     role: 'Product Manager, Growth & New Revenue',
-    note: 'Previously Associate PM & QA Lead (Feb 2020 – Dec 2022). Employee #8.',
+    note: 'Previously Associate PM & QA Lead (Feb 2020 – Dec 2022). Employee #8; the company raised a $15M Series A at a $100M+ valuation and grew to 120+ people. Managed and mentored product analysts and associate PMs.',
+  },
+  {
+    when: 'Dec 2025 – Dec 2027',
+    org: 'IIM Kozhikode',
+    where: 'Product Management, AI & Strategy · in progress',
+    role: 'Executive MBA (EPGP)',
+    note: 'Also Certified Scrum Product Owner (CSPO), Scrum Alliance.',
   },
 ]
+
+/* Years in product, counted from Feb 2020 when the page loads, so the
+   figure is always true: "nearly 7 years" until Feb 2027, then "7+ years". */
+function productYears(now = new Date()) {
+  const months = (now.getFullYear() - 2020) * 12 + now.getMonth() - 1
+  const years = Math.floor(months / 12)
+  return months % 12 >= 9 ? `nearly ${years + 1} years` : `${years}+ years`
+}
 
 const STATS = [
   { value: '90%', note: 'of NAV mismatches cleared unattended', href: '#nav' },
@@ -1324,9 +1346,15 @@ function App() {
               decide how much of it runs unattended.
             </p>
             <p className="role">
-              Senior Technical Product Manager (AI Platform), EPIC Investment
-              Partners. Fintech and regtech, 6+ years in product.
-              <span className="role-where">
+              <span className="role-line">
+                Senior Technical Product Manager (AI Platform), EPIC Investment
+                Partners · {productYears()} in product, fintech and regtech
+              </span>
+              <span className="role-line">
+                Reports to the UK Managing Director · leads a 12-person squad
+                and the Legalads P&amp;L (£8M ARR)
+              </span>
+              <span className="role-line role-where">
                 Delhi NCR, India · open to Bengaluru, Hyderabad and remote
               </span>
             </p>
@@ -1389,7 +1417,7 @@ function App() {
                   person watching.
                 </p>
               </div>
-              <ol className="timeline" aria-label="Roles">
+              <ol className="timeline" aria-label="Roles and education">
                 {TIMELINE.map((t) => (
                   <li key={t.org}>
                     <p className="tl-when">{t.when}</p>
